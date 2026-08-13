@@ -151,6 +151,26 @@ sudo_run() {
     fi
 }
 
+# 提前缓存 sudo 权限（避免多次输入密码）
+cache_sudo() {
+    if [[ $EUID -ne 0 ]]; then
+        log INFO "正在缓存 sudo 权限..."
+        sudo -v
+        while true; do
+            sleep 60
+            sudo -v 2>/dev/null || break
+        done &
+        SUDO_KEEPALIVE_PID=$!
+    fi
+}
+
+# 停止 sudo 缓存守护进程
+stop_sudo_cache() {
+    if [[ -n "${SUDO_KEEPALIVE_PID}" ]]; then
+        kill "${SUDO_KEEPALIVE_PID}" 2>/dev/null || true
+    fi
+}
+
 # 确认（仅在交互模式）
 confirm() {
     local prompt="$1"
@@ -979,6 +999,12 @@ parse_args() {
 # ============================================================
 main() {
     parse_args "$@"
+
+    # 脚本退出时清理
+    trap 'stop_sudo_cache' EXIT
+
+    # 提前缓存 sudo 权限（避免多次输入密码）
+    cache_sudo
 
     cat << EOF
 ${C_BOLD}${C_BLUE}
