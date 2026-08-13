@@ -13,7 +13,7 @@
 # 用法：
 #   ./deploy_qwenpaw.sh                                  # 交互模式
 #   ./deploy_qwenpaw.sh --auto --mode docker             # 全自动，Docker 部署
-#   ./deploy_qwenpaw.sh --mode pip --port 8088           # pip 部署，端口 8088
+#   ./deploy_qwenpaw.sh --mode pip --port 12000          # pip 部署，端口 12000
 #   ./deploy_qwenpaw.sh --mode source --from-source      # 源码部署
 #   ./deploy_qwenpaw.sh --help
 #
@@ -47,7 +47,7 @@ readonly IMAGE_DOCKER_HUB="agentscope/qwenpaw:latest"
 readonly IMAGE_ALIYUN="agentscope-registry.ap-southeast-1.cr.aliyuncs.com/agentscope/qwenpaw:latest"
 
 # 默认配置
-DEFAULT_PORT=8088
+DEFAULT_PORT=12000
 DEFAULT_CONTAINER_NAME="qwenpaw"
 DEFAULT_APP_DIR="${HOME}/aipower"
 QWENPAW_VERSION="2.0.1"
@@ -930,7 +930,7 @@ ${PROG_NAME} v${VERSION} — QwenPaw 一键部署脚本
 选项:
   --mode MODE          部署模式：pip | uv | script | docker | docker-cn | source | all
                        默认：自动选择（最简单：pip；如 Docker 已配：docker）
-  --port PORT          服务端口（默认 8088）
+  --port PORT          服务端口（默认 12000）
   --container NAME     Docker 容器名（默认 qwenpaw）
   --app-dir DIR        工作目录（默认 ~/aipower）
   --api-key KEY        预填 DASHSCOPE_API_KEY
